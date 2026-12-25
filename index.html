@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#081721"><title>Заварись</title>
+<link rel="icon" href="data:,"><link rel="preload" as="fetch" href="les.bin?c73b9c05" crossorigin>
+<style>html{background:#081721;color:#fff8ea;color-scheme:dark}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;font:400 17px/1.5 system-ui,sans-serif;text-align:center}main{padding:32px;max-width:320px;visibility:hidden}main.v{visibility:visible}p{margin:0 0 20px;text-wrap:balance}button{font:inherit;font-weight:700;min-height:48px;padding:0 26px;border:0;border-radius:99px;background:#ffd493;color:#14262b}</style></head>
+<body><main><p></p><button hidden>Попробовать ещё раз</button></main><script>
+(async()=>{const m=document.querySelector('main'),b=m.querySelector('button'),say=(t,r)=>{m.firstChild.textContent=t;b.hidden=!r;m.className='v'};b.onclick=()=>location.reload();
+let k=location.hash.slice(1),s='';try{s=localStorage.getItem('zavaris.klyuch')||''}catch{}
+if(!k&&!s)return say('Сюда попадают по коду с открытки. Наведи на него камеру телефона.');
+let d;try{const r=await fetch('les.bin?c73b9c05');if(!r.ok)throw 0;d=new Uint8Array(await r.arrayBuffer())}catch{return say('Лес не загрузился. Проверь интернет.',1)}
+const open=async k=>{const e=new TextEncoder,p=await crypto.subtle.importKey('raw',e.encode(k),'PBKDF2',false,['deriveKey']),a=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:d.slice(0,16),iterations:100000},p,{name:'AES-GCM',length:256},false,['decrypt']);return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},a,d.slice(28)))};
+for(const x of[k,s])if(x)try{const h=await open(x);try{localStorage.setItem('zavaris.klyuch',x)}catch{}document.open();document.write(h);document.close();return}catch{}
+say('Ссылка неполная. Наведи камеру на код с открытки ещё раз.')})();
+</script></body></html>
